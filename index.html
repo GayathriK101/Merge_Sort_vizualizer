@@ -2,184 +2,89 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Divide and Conquer Algorithm Visualizer</title>
+    <title>Merge Sort Visualizer – Divide and Conquer</title>
     <link rel="stylesheet" href="styles.css">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-        header {
-            padding: 20px;
-            background-color: #2c3e50;
-            color: white;
-            text-align: center;
-        }
-        #control-panel {
-            padding: 10px;
-            background: #ecf0f1;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-        #control-panel button, #control-panel input[type=range] {
-            padding: 8px 12px;
-            font-size: 14px;
-        }
-        #visualization-area {
-            display: flex;
-            align-items: flex-end;
-            height: 300px;
-            margin: 20px;
-            border: 1px solid #bdc3c7;
-            position: relative;
-        }
-        .bar {
-            background-color: #3498db;
-            margin: 0 2px;
-            width: 20px;
-        }
-        #info {
-            display: flex;
-            justify-content: space-around;
-            padding: 10px;
-            background: #f7f7f7;
-        }
-        #explanation-box {
-            padding: 10px;
-            margin: 10px;
-            background: #fafafa;
-            border: 1px solid #ddd;
-            min-height: 60px;
-        }
-        #recursion-tree, #complexity-graph {
-            padding: 10px;
-            margin: 10px;
-            background: #fafafa;
-            border: 1px solid #ddd;
-            min-height: 100px;
-        }
-        #pseudocode-box {
-            padding: 10px;
-            margin: 10px;
-            background: #fafafa;
-            border: 1px solid #ddd;
-            font-family: monospace;
-            white-space: pre;
-        }
-        footer {
-            text-align: center;
-            padding: 10px;
-            background: #2c3e50;
-            color: #fff;
-            margin-top: auto;
-        }
-
-    </style>
 </head>
 <body>
+    <!-- HEADER -->
     <header>
-        <h1>Divide and Conquer Algorithm Visualizer</h1>
-        <p>Interactive Visualization for Algorithm Analysis</p>
+        <h1>Merge Sort Visualizer – Divide and Conquer</h1>
+        <p class="subtitle">Step-by-step visualization with time complexity analysis</p>
     </header>
 
-    <div id="control-panel">
-        <label for="algorithm-select">Algorithm:</label>
-        <select id="algorithm-select">
-            <option value="merge-sort">Merge Sort</option>
-            <option value="quick-sort">Quick Sort</option>
-            <option value="min-max">Min and Max Finding</option>
-            <option value="largest-subarray">Largest Subarray Sum</option>
-            <option value="strassen">Strassen Matrix Multiplication</option>
-            <option value="matrix-multiplication">Matrix Multiplication (Divide and Conquer)</option>
-            <option value="closest-pair">Closest Pair of Points</option>
-            <option value="convex-hull">Convex Hull</option>
-        </select>
-        <button id="generate-btn">Generate Input</button>
-        <button id="start-btn">Start Visualization</button>
-        <button id="pause-btn">Pause</button>
-        <button id="reset-btn">Reset</button>
-        <label for="speed-slider">Animation Speed</label>
-        <input type="range" id="speed-slider" min="1" max="100" value="50">
-    </div>
+    <main>
+        <!-- CONTROL PANEL -->
+        <section class="control-panel">
+            <h2>Controls</h2>
+            <div class="controls">
+                <button id="generate-btn" type="button">Generate Random Array</button>
+                <button id="start-btn" type="button">Start Merge Sort</button>
+                <button id="reset-btn" type="button">Reset</button>
+            </div>
+            <div class="slider-container">
+                <label for="speed-slider">Animation Speed</label>
+                <input type="range" id="speed-slider" min="1" max="10" value="5" title="Higher = Faster">
+            </div>
+        </section>
 
-    <div id="visualization-area"></div>
+        <!-- STEP INDICATOR -->
+        <section id="step-indicator" class="step-indicator">
+            <span class="step-label">Current Phase:</span>
+            <span class="step-value" id="step-value">—</span>
+        </section>
 
-    <div id="info">
-        <div id="step-indicator">Current Phase: N/A</div>
-    </div>
+        <!-- VISUALIZATION AREA -->
+        <section class="visualization-section">
+            <h2>Array Visualization</h2>
+            <div id="visualization-area" class="visualization-area"></div>
+        </section>
 
-    <div id="explanation-box">Explanation will appear here.</div>
+        <!-- EXPLANATION PANEL -->
+        <section id="explanation-box" class="explanation-panel">
+            <h2>Algorithm Explanation</h2>
+            <div class="explanation-content">
+                <div class="explanation-item" data-phase="divide">
+                    <strong>Divide</strong> → Split the array into two halves.
+                </div>
+                <div class="explanation-item" data-phase="conquer">
+                    <strong>Conquer</strong> → Recursively sort both halves.
+                </div>
+                <div class="explanation-item" data-phase="combine">
+                    <strong>Combine</strong> → Merge the sorted halves.
+                </div>
+            </div>
+        </section>
 
-    <div id="recursion-tree">Recursion tree will be shown here.</div>
+        <!-- TIME COMPLEXITY PANEL -->
+        <section id="complexity-panel" class="complexity-panel">
+            <h2>Time Complexity Analysis</h2>
+            <div class="complexity-content">
+                <h3>Recurrence Relation:</h3>
+                <code>T(n) = 2T(n/2) + O(n)</code>
+                <p>
+                    Using the <strong>Master Theorem</strong>:<br>
+                    Compare n<sup>log<sub>b</sub>a</sup> = n<sup>log<sub>2</sub>2</sup> = n with f(n) = O(n).<br>
+                    Since f(n) = Θ(n<sup>1</sup>), we are in Case 2.
+                </p>
+                <p class="result"><strong>Time Complexity = O(n log n)</strong></p>
+            </div>
+        </section>
 
-    <div id="complexity-panel">
-        <strong>Recurrence Relation:</strong> T(n) = 2T(n/2) + O(n)<br>
-        <strong>Time Complexity:</strong> O(n log n)<br>
-        <em>Master Theorem applied to get n log n growth.</em>
-    </div>
+        <!-- RECURSION TREE PANEL -->
+        <section id="recursion-tree" class="recursion-tree-panel">
+            <h2>Recursion Tree</h2>
+            <div id="recursion-tree-content" class="recursion-tree-content">
+                <p class="tree-placeholder">Generate an array and start the sort to see the recursion tree.</p>
+            </div>
+        </section>
+    </main>
 
-    <div id="complexity-graph">Complexity graph placeholder</div>
-
-    <div id="pseudocode-box">
-Algorithm pseudocode will be displayed here.
-    </div>
-
+    <!-- FOOTER -->
     <footer>
-        Built for Design and Analysis of Algorithms
+        <p>Divide and Conquer Algorithm Visualization – Merge Sort</p>
     </footer>
 
     <script src="script.js"></script>
-    <script>
-        // JavaScript placeholders for interactivity and animation
-        const arrayContainer = document.getElementById('visualization-area');
-        const generateBtn = document.getElementById('generate-btn');
-        const startBtn = document.getElementById('start-btn');
-        const pauseBtn = document.getElementById('pause-btn');
-        const resetBtn = document.getElementById('reset-btn');
-        const speedSlider = document.getElementById('speed-slider');
-        const stepIndicator = document.getElementById('step-indicator');
-        const explanationBox = document.getElementById('explanation-box');
-        const recursionTree = document.getElementById('recursion-tree');
-        const complexityGraph = document.getElementById('complexity-graph');
-
-        let array = [];
-        let animationId = null;
-        let paused = false;
-
-        function generateArray(size = 20) {
-            array = [];
-            arrayContainer.innerHTML = '';
-            for (let i = 0; i < size; i++) {
-                const value = Math.floor(Math.random() * 100) + 1;
-                array.push(value);
-                const bar = document.createElement('div');
-                bar.classList.add('bar');
-                bar.style.height = `${value * 2}px`;
-                arrayContainer.appendChild(bar);
-            }
-        }
-
-        generateBtn.addEventListener('click', () => generateArray());
-        startBtn.addEventListener('click', () => {
-            // start visualization placeholder
-        });
-        pauseBtn.addEventListener('click', () => {
-            paused = !paused;
-            pauseBtn.textContent = paused ? 'Resume' : 'Pause';
-        });
-        resetBtn.addEventListener('click', () => generateArray());
-
-        // initial array
-        generateArray();
-    </script>
 </body>
 </html>

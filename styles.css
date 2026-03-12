@@ -1,2 +1,372 @@
-/* External stylesheet for Divide and Conquer Algorithm Visualizer */
-/* Additional styling may be added here for animations, layouts, etc. */
+/* ============================================
+   Merge Sort Visualizer – Divide and Conquer
+   Modern Algorithm Visualizer UI
+   ============================================ */
+
+/* CSS Variables for theme */
+:root {
+    --bg-dark: #0f172a;
+    --bg-card: #1e293b;
+    --bg-card-hover: #334155;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --bar-default: #38bdf8;
+    --bar-comparing: #facc15;
+    --bar-divide: #a78bfa;
+    --bar-sorted: #22c55e;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+    --radius: 12px;
+    --transition: 0.3s ease;
+}
+
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+/* Main container */
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+/* Control Panel - Card style */
+.control-panel {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.control-panel h2 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}
+
+.controls {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+/* Buttons - Rounded, hover glow */
+.controls button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+#generate-btn {
+    background: var(--bar-default);
+    color: var(--bg-dark);
+}
+
+#start-btn {
+    background: var(--bar-sorted);
+    color: var(--bg-dark);
+}
+
+#reset-btn {
+    background: var(--bar-divide);
+    color: white;
+}
+
+.controls button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+}
+
+#start-btn:hover {
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
+}
+
+#reset-btn:hover {
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.5);
+}
+
+.controls button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Slider */
+.slider-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.slider-container label {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+#speed-slider {
+    flex: 1;
+    max-width: 300px;
+    height: 8px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--bg-dark);
+    border-radius: 4px;
+    outline: none;
+}
+
+#speed-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--bar-default);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: box-shadow var(--transition);
+}
+
+#speed-slider::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 15px var(--bar-default);
+}
+
+/* Step Indicator */
+.step-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.step-label {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.step-value {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.step-indicator.phase-divide .step-value { color: var(--bar-divide); }
+.step-indicator.phase-conquer .step-value { color: var(--bar-default); }
+.step-indicator.phase-combine .step-value { color: var(--bar-sorted); }
+.step-indicator.phase-done .step-value { color: var(--bar-sorted); }
+
+/* Visualization Section */
+.visualization-section {
+    margin-bottom: 1.5rem;
+}
+
+.visualization-section h2 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}
+
+/* Visualization Area - Height ~400px, bars at bottom */
+.visualization-area {
+    height: 400px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    box-shadow: var(--shadow);
+}
+
+/* Bar styles */
+.bar {
+    background: var(--bar-default);
+    min-width: 20px;
+    border-radius: 4px 4px 0 0;
+    transition: height 0.25s ease, background-color 0.2s ease;
+}
+
+.bar.comparing {
+    background: var(--bar-comparing);
+}
+
+.bar.divide-phase {
+    background: var(--bar-divide);
+}
+
+.bar.sorted {
+    background: var(--bar-sorted);
+}
+
+/* Explanation Panel */
+.explanation-panel {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.explanation-panel h2 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}
+
+.explanation-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.explanation-item {
+    padding: 0.75rem;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.5);
+    transition: background var(--transition);
+}
+
+.explanation-item.active {
+    background: rgba(56, 189, 248, 0.2);
+    border-left: 4px solid var(--bar-default);
+}
+
+.explanation-item[data-phase="divide"].active { border-left-color: var(--bar-divide); }
+.explanation-item[data-phase="conquer"].active { border-left-color: var(--bar-default); }
+.explanation-item[data-phase="combine"].active { border-left-color: var(--bar-sorted); }
+
+/* Complexity Panel */
+.complexity-panel {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.complexity-panel h2 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}
+
+.complexity-content h3 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.complexity-content code {
+    display: block;
+    background: var(--bg-dark);
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 0.75rem 0;
+    font-size: 1.1rem;
+    color: var(--bar-default);
+}
+
+.complexity-content p {
+    margin: 0.5rem 0;
+    color: var(--text-secondary);
+}
+
+.complexity-content .result {
+    color: var(--bar-sorted);
+    font-size: 1.2rem;
+    margin-top: 1rem;
+}
+
+/* Recursion Tree Panel */
+.recursion-tree-panel {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+}
+
+.recursion-tree-panel h2 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}
+
+.recursion-tree-content {
+    background: var(--bg-dark);
+    border-radius: 8px;
+    padding: 1rem;
+    min-height: 120px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.9rem;
+    overflow-x: auto;
+}
+
+.tree-placeholder {
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.tree-node {
+    margin: 0.25rem 0;
+    padding-left: 1rem;
+}
+
+.tree-split {
+    color: var(--bar-divide);
+}
+
+.tree-result {
+    color: var(--bar-sorted);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--bg-card);
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    color: var(--text-secondary);
+}
+
+footer a {
+    color: var(--bar-default);
+    text-decoration: none;
+}
